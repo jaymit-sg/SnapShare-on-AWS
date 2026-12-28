@@ -1,0 +1,180 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"postId\": \"ec5ff08f-a87b-4452-a629-60f6cf83368f\", \"photoKey\": \"photos/ec5ff08f-a87b-4452-a629-60f6cf83368f/first-day.jpg\", \"uploadUrl\": \"https://snapshare-photos-yourinitials-1234.s3.amazonaws.com/photos/ec5ff08f-a87b-4452-a629-60f6cf83368f/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKD7I5KQAI%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T112001Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEAmNxziLBZJX52nuYkYELSAJtxbVMNDEywTDrSjJfzffcCIE%2BagMSyL2myb1G4Z8jP0%2BtxY8Tmt8yQ937QYz%2F75150KvIDCHQQAxoMMTQxNTU5NjI2MjYwIgxvbRGaBVZ4zUKHY7wqzwPi0eGSS2vZ3tZFQwSd5mJhYEr3krKotsMKj0M60KDx%2BbBJMJ3Yiq8UPGjQXIQqB%2FzQ7wGaC%2F8QaTkkJQt9DQLMRrnLWG%2Bis0Yq7%2FIgd9TKnleIZQB0Esxb1RPOmlFVh5tM6biYnOqRn254zHy%2B7r3xa1ypXVMrN%2F1Q3cde4uf8AWjBc7scfz9nRUgXPICljqrcScATjJgVFfLIVL29h8UuoJZJACiH8ns8P750c6smncM4cUEye83fMHPVGU0PRwuVzD0j1nMnGgrBT4xVca5MlO%2F9HBfXE%2BbbqGd4ROfvDn4RFiaYiO3rU8KwwJmOFwjuJJNT9HtnfLVoIFDcXKaEgvGZwlhCk10uvx0pxGChHeQ4h70ysDgyWyzdNuzyA5WM5q8iWqDcbIPBbahCc3o2f2S1km611KE2tUMNj32ptOoWSl6NOwayB5sPoqSZeENA8JcB6%2FLXOXYKAmW9mtp3TmHLLVzUWaNfNt5w5UpmyBUJQo128l1evdxeRQNuZ7m9TXwMCW4S6uaunKHutGxxYabKJi4x2lRhCoIddNdEOOuTfXWF9T2qs3MQR592t3kHCJpwhfbFksGYSn14E72%2B1fPmrIJKS1CJBUvrYjm2MN%2BiudkGOpEBWFcwINScVpFCUVpSCRu2P0stVCsyIAk8b1Jwh7ZDM6HTGmeCQDbiNwYTH6o4A6QEtmeAtkCT5HfAXlLpUDd2r4Xt57qRkyt1MRW15VGs7oAOJHf%2B0%2FojMd58LhvYaWE2toAvsuwLVtG7YgHnabx%2BGjUX7g9P1pliN7Se3IVGSGfcMlSDgV4kA%2BCLhR%2BuCcu%2Fmw%3D%3D&X-Amz-Signature=7726841c52c3e7b115232027523c1eae8346b7b7dcad49780d83b9dcbfb8341f\", \"expiresInSeconds\": 300, \"nextStep\": \"PUT the image bytes to uploadUrl with the same Content-Type, then call save_post.\"}"
+}
+
+
+
+curl -X PUT -H "Content-Type: image/jpeg" --upload-file first-day.jpg "PASTE_UPLOAD_URL_HERE"
+
+
+curl -X PUT -H "Content-Type: image/jpeg" --upload-file first-day.jpg "https://snapshare-photos-yourinitials-1234.s3.amazonaws.com/photos/ec5ff08f-a87b-4452-a629-60f6cf83368f/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKD7I5KQAI%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T112001Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEAmNxziLBZJX52nuYkYELSAJtxbVMNDEywTDrSjJfzffcCIE%2BagMSyL2myb1G4Z8jP0%2BtxY8Tmt8yQ937QYz%2F75150KvIDCHQQAxoMMTQxNTU5NjI2MjYwIgxvbRGaBVZ4zUKHY7wqzwPi0eGSS2vZ3tZFQwSd5mJhYEr3krKotsMKj0M60KDx%2BbBJMJ3Yiq8UPGjQXIQqB%2FzQ7wGaC%2F8QaTkkJQt9DQLMRrnLWG%2Bis0Yq7%2FIgd9TKnleIZQB0Esxb1RPOmlFVh5tM6biYnOqRn254zHy%2B7r3xa1ypXVMrN%2F1Q3cde4uf8AWjBc7scfz9nRUgXPICljqrcScATjJgVFfLIVL29h8UuoJZJACiH8ns8P750c6smncM4cUEye83fMHPVGU0PRwuVzD0j1nMnGgrBT4xVca5MlO%2F9HBfXE%2BbbqGd4ROfvDn4RFiaYiO3rU8KwwJmOFwjuJJNT9HtnfLVoIFDcXKaEgvGZwlhCk10uvx0pxGChHeQ4h70ysDgyWyzdNuzyA5WM5q8iWqDcbIPBbahCc3o2f2S1km611KE2tUMNj32ptOoWSl6NOwayB5sPoqSZeENA8JcB6%2FLXOXYKAmW9mtp3TmHLLVzUWaNfNt5w5UpmyBUJQo128l1evdxeRQNuZ7m9TXwMCW4S6uaunKHutGxxYabKJi4x2lRhCoIddNdEOOuTfXWF9T2qs3MQR592t3kHCJpwhfbFksGYSn14E72%2B1fPmrIJKS1CJBUvrYjm2MN%2BiudkGOpEBWFcwINScVpFCUVpSCRu2P0stVCsyIAk8b1Jwh7ZDM6HTGmeCQDbiNwYTH6o4A6QEtmeAtkCT5HfAXlLpUDd2r4Xt57qRkyt1MRW15VGs7oAOJHf%2B0%2FojMd58LhvYaWE2toAvsuwLVtG7YgHnabx%2BGjUX7g9P1pliN7Se3IVGSGfcMlSDgV4kA%2BCLhR%2BuCcu%2Fmw%3D%3D&X-Amz-Signature=7726841c52c3e7b115232027523c1eae8346b7b7dcad49780d83b9dcbfb8341f"
+
+
+
+curl.exe -X PUT `
+  -H "Content-Type: image/jpeg" `
+  --upload-file ".\first-day.jpg" `
+  "https://snapshare-photos-yourinitials-1234.s3.amazonaws.com/photos/ec5ff08f-a87b-4452-a629-60f6cf83368f/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKD7I5KQAI%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T112001Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKv%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEAmNxziLBZJX52nuYkYELSAJtxbVMNDEywTDrSjJfzffcCIE%2BagMSyL2myb1G4Z8jP0%2BtxY8Tmt8yQ937QYz%2F75150KvIDCHQQAxoMMTQxNTU5NjI2MjYwIgxvbRGaBVZ4zUKHY7wqzwPi0eGSS2vZ3tZFQwSd5mJhYEr3krKotsMKj0M60KDx%2BbBJMJ3Yiq8UPGjQXIQqB%2FzQ7wGaC%2F8QaTkkJQt9DQLMRrnLWG%2Bis0Yq7%2FIgd9TKnleIZQB0Esxb1RPOmlFVh5tM6biYnOqRn254zHy%2B7r3xa1ypXVMrN%2F1Q3cde4uf8AWjBc7scfz9nRUgXPICljqrcScATjJgVFfLIVL29h8UuoJZJACiH8ns8P750c6smncM4cUEye83fMHPVGU0PRwuVzD0j1nMnGgrBT4xVca5MlO%2F9HBfXE%2BbbqGd4ROfvDn4RFiaYiO3rU8KwwJmOFwjuJJNT9HtnfLVoIFDcXKaEgvGZwlhCk10uvx0pxGChHeQ4h70ysDgyWyzdNuzyA5WM5q8iWqDcbIPBbahCc3o2f2S1km611KE2tUMNj32ptOoWSl6NOwayB5sPoqSZeENA8JcB6%2FLXOXYKAmW9mtp3TmHLLVzUWaNfNt5w5UpmyBUJQo128l1evdxeRQNuZ7m9TXwMCW4S6uaunKHutGxxYabKJi4x2lRhCoIddNdEOOuTfXWF9T2qs3MQR592t3kHCJpwhfbFksGYSn14E72%2B1fPmrIJKS1CJBUvrYjm2MN%2BiudkGOpEBWFcwINScVpFCUVpSCRu2P0stVCsyIAk8b1Jwh7ZDM6HTGmeCQDbiNwYTH6o4A6QEtmeAtkCT5HfAXlLpUDd2r4Xt57qRkyt1MRW15VGs7oAOJHf%2B0%2FojMd58LhvYaWE2toAvsuwLVtG7YgHnabx%2BGjUX7g9P1pliN7Se3IVGSGfcMlSDgV4kA%2BCLhR%2BuCcu%2Fmw%3D%3D&X-Amz-Signature=7726841c52c3e7b115232027523c1eae8346b7b7dcad49780d83b9dcbfb8341f"
+
+
+
+curl.exe -X PUT `
+  -H "Content-Type: image/png" `
+  --upload-file "D:\AWSwithJaymit\StudentBuilderGroup\Pune\SnapShare_AWS_Workshop_Starter_Kit\SnapShare_Workshop_Starter\sample-photos\photo1.png" `
+  "YOUR_FRESH_PRESIGNED_URL"
+
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"postId\": \"0036000f-751c-45bd-9ab5-8c67c5b434fa\", \"photoKey\": \"photos/0036000f-751c-45bd-9ab5-8c67c5b434fa/first-day.jpg\", \"uploadUrl\": \"https://snapshare-photos-yourinitials-1234.s3.amazonaws.com/photos/0036000f-751c-45bd-9ab5-8c67c5b434fa/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKMOWZYDPQ%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T113651Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEAqh2Q3vxA4F3kp%2B1d7qGtktdDz9%2BfDvIs21N%2FxQJ7CwgCICzSspQZ2XztMqQ7obFji38ZihSe9KFZ%2F%2F1oLREW8f8ZKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgyFLPuqKf5hMZwd2z0qzwPO9zJiR5ncyZvoQ8DIUoVXIohmBhv6FZF9pXpjBroHlNoPY7gcDGHvuTS%2FpMP2CvSXGi0634RfJiLuOadqMD2iOkYCJJ%2BFRxzEg9j6LUadVTYckgrOEqdqW84BO25Yd80iwSOObUiPqaas4o8apbxNJLd2SUBQ1wyL05cdUmTXbt0sS8FmpffiwSf2sZUqjYznsN3fNlzPT%2BF4V1fPJ3QPnZfmpbLvOG6Ip2ek6AXpKFeakMh1tgSyIvsvl5mh3WK%2B4%2F2dn82FyzcHG7Dygv7yY1wN7kkYFAQt5w0%2FjBHTnm8jIOIT4kP5%2BKp%2BduMOMpoOQ2v9bYD9iIXVOUfhWVd6ryBC0PQwk9ozwt9xMKBED3SdQmhDfK6V3aqP3KB38TZmYBa5JsTaEj%2FN0Xecpg0c2dEryHKMQgi9ont0OselWtwjFT7gYi3ycHsGxiepJYSST3NnKs3pctkGVK2RWKE5jh8dIUlrDDI%2Bf94O5TKGQyjoCI1okySturpDVW9MSXS8eqvpHI21AacXjlmKsoBf9H2bkFNKpW9VS%2B5HqcYOQOt3YvweScY%2FXhrcfdP2YJJ9X%2Fbcu2o1DQ4p7SSGvmfhkL5QueAvnr90bRFTnyQiMNKqudkGOpEBvEIcDbXoRa%2FIf8Wv652g84qk%2B9Xay%2FfTkDzCFwGnTJaRFNpiyOQGEsRWO%2F2gdHcaptYx9RjAttWikMsFKG12m05vH96tvW%2FwsECIu3jef%2FeeNJA1vGS1JTZ%2F11Bz8SvF1OVRe4lA2reZjPtQjsvCoWdXxHul1JZdNrFXkrKTGZeESftFRQD3DbIQVM9Vb2OiTQ%3D%3D&X-Amz-Signature=af5fa14ec86e8c33085fd94212c2ff51111a965b99fe233c1328a2e91db392aa\", \"expiresInSeconds\": 300, \"nextStep\": \"PUT the image bytes to uploadUrl with the same Content-Type, then call save_post.\"}"
+}
+
+
+curl.exe -X PUT `
+  -H "Content-Type: image/png" `
+  --upload-file "D:\AWSwithJaymit\StudentBuilderGroup\Pune\SnapShare_AWS_Workshop_Starter_Kit\SnapShare_Workshop_Starter\sample-photos\photo1.png" `
+  "https://snapshare-photos-yourinitials-1234.s3.amazonaws.com/photos/0036000f-751c-45bd-9ab5-8c67c5b434fa/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKMOWZYDPQ%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T113651Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEAqh2Q3vxA4F3kp%2B1d7qGtktdDz9%2BfDvIs21N%2FxQJ7CwgCICzSspQZ2XztMqQ7obFji38ZihSe9KFZ%2F%2F1oLREW8f8ZKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgyFLPuqKf5hMZwd2z0qzwPO9zJiR5ncyZvoQ8DIUoVXIohmBhv6FZF9pXpjBroHlNoPY7gcDGHvuTS%2FpMP2CvSXGi0634RfJiLuOadqMD2iOkYCJJ%2BFRxzEg9j6LUadVTYckgrOEqdqW84BO25Yd80iwSOObUiPqaas4o8apbxNJLd2SUBQ1wyL05cdUmTXbt0sS8FmpffiwSf2sZUqjYznsN3fNlzPT%2BF4V1fPJ3QPnZfmpbLvOG6Ip2ek6AXpKFeakMh1tgSyIvsvl5mh3WK%2B4%2F2dn82FyzcHG7Dygv7yY1wN7kkYFAQt5w0%2FjBHTnm8jIOIT4kP5%2BKp%2BduMOMpoOQ2v9bYD9iIXVOUfhWVd6ryBC0PQwk9ozwt9xMKBED3SdQmhDfK6V3aqP3KB38TZmYBa5JsTaEj%2FN0Xecpg0c2dEryHKMQgi9ont0OselWtwjFT7gYi3ycHsGxiepJYSST3NnKs3pctkGVK2RWKE5jh8dIUlrDDI%2Bf94O5TKGQyjoCI1okySturpDVW9MSXS8eqvpHI21AacXjlmKsoBf9H2bkFNKpW9VS%2B5HqcYOQOt3YvweScY%2FXhrcfdP2YJJ9X%2Fbcu2o1DQ4p7SSGvmfhkL5QueAvnr90bRFTnyQiMNKqudkGOpEBvEIcDbXoRa%2FIf8Wv652g84qk%2B9Xay%2FfTkDzCFwGnTJaRFNpiyOQGEsRWO%2F2gdHcaptYx9RjAttWikMsFKG12m05vH96tvW%2FwsECIu3jef%2FeeNJA1vGS1JTZ%2F11Bz8SvF1OVRe4lA2reZjPtQjsvCoWdXxHul1JZdNrFXkrKTGZeESftFRQD3DbIQVM9Vb2OiTQ%3D%3D&X-Amz-Signature=af5fa14ec86e8c33085fd94212c2ff51111a965b99fe233c1328a2e91db392aa"
+
+
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"postId\": \"e4bd89f1-47d9-434c-9999-d60929789b64\", \"photoKey\": \"photos/e4bd89f1-47d9-434c-9999-d60929789b64/first-day.jpg\", \"uploadUrl\": \"https://snapshare-photos-yourinitials-1234.s3.ap-south-1.amazonaws.com/photos/e4bd89f1-47d9-434c-9999-d60929789b64/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKNIS46UGF%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T115049Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEA%2F4iUqY2ptQkchE9%2FhswKVJM5folb7vKvwf0KKnO%2B8LACIHs5Tbd4goSCDvYeAjEincOBvfdARkyNAtlk%2BvJiKSkUKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgz4gOy7eAd4DaeIME8qzwMfY7pF30PheGubFrp9fysbQLWV7gqVTMvbySMKqALmQJ2hVmBwlIFWWXcEqgul7nqwRpA8Q51SvznNhZ9xIa5EIDwWyo4%2BqHBsFvrRbdxE5k6lsxXgpQ5dPs0Db9tGUZbYTCeh%2BsBaRN42shdnYnOAmf%2FCKIzUcnoRK5kOc%2Fccb60pWFOfRsEy76KBWNP%2FsIa4TukVb7rjEIjPgCWee0zPFTdlBG5uBQutcgG0vqqj0ZtAPngGPjrOYIXm3FCVVeD%2FUFDW1fUz0yS2eBppDgONOLgbLKKHR6P7bqiHP6UzH8k1OiACZzvuH01WmcnalTk6XHMVT79yTeSmCATJ3p6uoebVk3StVPvB45MJ0a8Torsnjewxfh7rRRfs1Ro07xfMj2R5eGyiBONHlInBlKTsYlBS2D5lWJLcjWBSWX%2BeyUnNy11H3Ebu3zS7eMEW91p6WRV%2FUbuBpcsEOY%2FaI%2BOMcfJ5NPubpxoTUMoATfEhigyYNtjqOnCcVMrf1F9g%2BMdL4ULBrvPLECJuE%2FNhZikfzTYUi6sS76oKDlgNOBivY49FV42EjLEMtE3bTKBdz5BH9HfRBQcKBe3Zvw95VjWyCSt9Iv6UFlrPe%2BxqvGV4MJmxudkGOpEBKEzInn1C8fIQ%2BAGWwnnB3pDsVywjRqzeyZQDLZwpDs2ovUzkHEZb7wFO%2BchjWWL7Y8ZTmJHyGgePQAv1klgZlLr2vBhgjx2JYQUApbAX060KBGxw7m907zRvfeFFkEa%2BGVzK9Vt7ESzugAVp0gt1vPgoPoFseogdnnHtxiHSGvN346dSem5NC7ORbNbB%2FYCJcQ%3D%3D&X-Amz-Signature=e96b59492b56c5f822d3f8f125cd050a450b28fcf47ac06d1b7e71eca7da37c1\", \"expiresInSeconds\": 300, \"nextStep\": \"PUT the image bytes to uploadUrl with the same Content-Type, then call save_post.\"}"
+}
+
+
+
+curl.exe -X PUT `
+  -H "Content-Type: image/png" `
+  --upload-file "D:\AWSwithJaymit\StudentBuilderGroup\Pune\SnapShare_AWS_Workshop_Starter_Kit\SnapShare_Workshop_Starter\sample-photos\photo1.png" `
+  "https://snapshare-photos-yourinitials-1234.s3.ap-south-1.amazonaws.com/photos/e4bd89f1-47d9-434c-9999-d60929789b64/first-day.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKNIS46UGF%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T115049Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEA%2F4iUqY2ptQkchE9%2FhswKVJM5folb7vKvwf0KKnO%2B8LACIHs5Tbd4goSCDvYeAjEincOBvfdARkyNAtlk%2BvJiKSkUKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgz4gOy7eAd4DaeIME8qzwMfY7pF30PheGubFrp9fysbQLWV7gqVTMvbySMKqALmQJ2hVmBwlIFWWXcEqgul7nqwRpA8Q51SvznNhZ9xIa5EIDwWyo4%2BqHBsFvrRbdxE5k6lsxXgpQ5dPs0Db9tGUZbYTCeh%2BsBaRN42shdnYnOAmf%2FCKIzUcnoRK5kOc%2Fccb60pWFOfRsEy76KBWNP%2FsIa4TukVb7rjEIjPgCWee0zPFTdlBG5uBQutcgG0vqqj0ZtAPngGPjrOYIXm3FCVVeD%2FUFDW1fUz0yS2eBppDgONOLgbLKKHR6P7bqiHP6UzH8k1OiACZzvuH01WmcnalTk6XHMVT79yTeSmCATJ3p6uoebVk3StVPvB45MJ0a8Torsnjewxfh7rRRfs1Ro07xfMj2R5eGyiBONHlInBlKTsYlBS2D5lWJLcjWBSWX%2BeyUnNy11H3Ebu3zS7eMEW91p6WRV%2FUbuBpcsEOY%2FaI%2BOMcfJ5NPubpxoTUMoATfEhigyYNtjqOnCcVMrf1F9g%2BMdL4ULBrvPLECJuE%2FNhZikfzTYUi6sS76oKDlgNOBivY49FV42EjLEMtE3bTKBdz5BH9HfRBQcKBe3Zvw95VjWyCSt9Iv6UFlrPe%2BxqvGV4MJmxudkGOpEBKEzInn1C8fIQ%2BAGWwnnB3pDsVywjRqzeyZQDLZwpDs2ovUzkHEZb7wFO%2BchjWWL7Y8ZTmJHyGgePQAv1klgZlLr2vBhgjx2JYQUApbAX060KBGxw7m907zRvfeFFkEa%2BGVzK9Vt7ESzugAVp0gt1vPgoPoFseogdnnHtxiHSGvN346dSem5NC7ORbNbB%2FYCJcQ%3D%3D&X-Amz-Signature=e96b59492b56c5f822d3f8f125cd050a450b28fcf47ac06d1b7e71eca7da37c1"
+
+
+
+{
+  "action": "create_upload_url",
+  "fileName": "photo1.png",
+  "contentType": "image/png"
+}
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"postId\": \"f73c0bf7-e3c1-48bd-8da4-a097a74fe253\", \"photoKey\": \"photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png\", \"uploadUrl\": \"https://snapshare-photos-yourinitials-1234.s3.ap-south-1.amazonaws.com/photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKNIS46UGF%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T115400Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEA%2F4iUqY2ptQkchE9%2FhswKVJM5folb7vKvwf0KKnO%2B8LACIHs5Tbd4goSCDvYeAjEincOBvfdARkyNAtlk%2BvJiKSkUKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgz4gOy7eAd4DaeIME8qzwMfY7pF30PheGubFrp9fysbQLWV7gqVTMvbySMKqALmQJ2hVmBwlIFWWXcEqgul7nqwRpA8Q51SvznNhZ9xIa5EIDwWyo4%2BqHBsFvrRbdxE5k6lsxXgpQ5dPs0Db9tGUZbYTCeh%2BsBaRN42shdnYnOAmf%2FCKIzUcnoRK5kOc%2Fccb60pWFOfRsEy76KBWNP%2FsIa4TukVb7rjEIjPgCWee0zPFTdlBG5uBQutcgG0vqqj0ZtAPngGPjrOYIXm3FCVVeD%2FUFDW1fUz0yS2eBppDgONOLgbLKKHR6P7bqiHP6UzH8k1OiACZzvuH01WmcnalTk6XHMVT79yTeSmCATJ3p6uoebVk3StVPvB45MJ0a8Torsnjewxfh7rRRfs1Ro07xfMj2R5eGyiBONHlInBlKTsYlBS2D5lWJLcjWBSWX%2BeyUnNy11H3Ebu3zS7eMEW91p6WRV%2FUbuBpcsEOY%2FaI%2BOMcfJ5NPubpxoTUMoATfEhigyYNtjqOnCcVMrf1F9g%2BMdL4ULBrvPLECJuE%2FNhZikfzTYUi6sS76oKDlgNOBivY49FV42EjLEMtE3bTKBdz5BH9HfRBQcKBe3Zvw95VjWyCSt9Iv6UFlrPe%2BxqvGV4MJmxudkGOpEBKEzInn1C8fIQ%2BAGWwnnB3pDsVywjRqzeyZQDLZwpDs2ovUzkHEZb7wFO%2BchjWWL7Y8ZTmJHyGgePQAv1klgZlLr2vBhgjx2JYQUApbAX060KBGxw7m907zRvfeFFkEa%2BGVzK9Vt7ESzugAVp0gt1vPgoPoFseogdnnHtxiHSGvN346dSem5NC7ORbNbB%2FYCJcQ%3D%3D&X-Amz-Signature=259816f1e0497ab2b78a01a784a38f7137d52c9c9976c8a3b3ff8796544b3243\", \"expiresInSeconds\": 300, \"nextStep\": \"PUT the image bytes to uploadUrl with the same Content-Type, then call save_post.\"}"
+}
+
+
+curl.exe -X PUT `
+  -H "Content-Type: image/png" `
+  --upload-file "D:\AWSwithJaymit\StudentBuilderGroup\Pune\SnapShare_AWS_Workshop_Starter_Kit\SnapShare_Workshop_Starter\sample-photos\photo1.png" `
+  "https://snapshare-photos-yourinitials-1234.s3.ap-south-1.amazonaws.com/photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKNIS46UGF%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T115400Z&X-Amz-Expires=300&X-Amz-SignedHeaders=content-type%3Bhost&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEA%2F4iUqY2ptQkchE9%2FhswKVJM5folb7vKvwf0KKnO%2B8LACIHs5Tbd4goSCDvYeAjEincOBvfdARkyNAtlk%2BvJiKSkUKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgz4gOy7eAd4DaeIME8qzwMfY7pF30PheGubFrp9fysbQLWV7gqVTMvbySMKqALmQJ2hVmBwlIFWWXcEqgul7nqwRpA8Q51SvznNhZ9xIa5EIDwWyo4%2BqHBsFvrRbdxE5k6lsxXgpQ5dPs0Db9tGUZbYTCeh%2BsBaRN42shdnYnOAmf%2FCKIzUcnoRK5kOc%2Fccb60pWFOfRsEy76KBWNP%2FsIa4TukVb7rjEIjPgCWee0zPFTdlBG5uBQutcgG0vqqj0ZtAPngGPjrOYIXm3FCVVeD%2FUFDW1fUz0yS2eBppDgONOLgbLKKHR6P7bqiHP6UzH8k1OiACZzvuH01WmcnalTk6XHMVT79yTeSmCATJ3p6uoebVk3StVPvB45MJ0a8Torsnjewxfh7rRRfs1Ro07xfMj2R5eGyiBONHlInBlKTsYlBS2D5lWJLcjWBSWX%2BeyUnNy11H3Ebu3zS7eMEW91p6WRV%2FUbuBpcsEOY%2FaI%2BOMcfJ5NPubpxoTUMoATfEhigyYNtjqOnCcVMrf1F9g%2BMdL4ULBrvPLECJuE%2FNhZikfzTYUi6sS76oKDlgNOBivY49FV42EjLEMtE3bTKBdz5BH9HfRBQcKBe3Zvw95VjWyCSt9Iv6UFlrPe%2BxqvGV4MJmxudkGOpEBKEzInn1C8fIQ%2BAGWwnnB3pDsVywjRqzeyZQDLZwpDs2ovUzkHEZb7wFO%2BchjWWL7Y8ZTmJHyGgePQAv1klgZlLr2vBhgjx2JYQUApbAX060KBGxw7m907zRvfeFFkEa%2BGVzK9Vt7ESzugAVp0gt1vPgoPoFseogdnnHtxiHSGvN346dSem5NC7ORbNbB%2FYCJcQ%3D%3D&X-Amz-Signature=259816f1e0497ab2b78a01a784a38f7137d52c9c9976c8a3b3ff8796544b3243"
+
+
+aws s3api head-object `
+  --bucket snapshare-photos-yourinitials-1234 `
+  --key "photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png"
+
+
+{
+  "action": "save_post",
+  "postId": "f73c0bf7-e3c1-48bd-8da4-a097a74fe253",
+  "photoKey": "photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png",
+  "userName": "Student01",
+  "caption": "My first SnapShare post!"
+}
+
+
+{
+  "statusCode": 201,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"message\": \"Post saved.\", \"post\": {\"PostId\": \"f73c0bf7-e3c1-48bd-8da4-a097a74fe253\", \"UserName\": \"Student01\", \"Caption\": \"My first SnapShare post!\", \"PhotoKey\": \"photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png\", \"CreatedAt\": \"2026-12-25T11:58:00.079111+00:00\", \"Likes\": 0}}"
+}
+
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"items\": [{\"PostId\": \"f73c0bf7-e3c1-48bd-8da4-a097a74fe253\", \"Caption\": \"My first SnapShare post!\", \"PhotoKey\": \"photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png\", \"UserName\": \"Student01\", \"Likes\": \"0\", \"CreatedAt\": \"2026-12-25T11:58:00.079111+00:00\"}]}"
+}
+
+
+
+{
+  "action": "get_download_url",
+  "photoKey": "photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png
+}
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"items\": [{\"PostId\": \"f73c0bf7-e3c1-48bd-8da4-a097a74fe253\", \"Caption\": \"My first SnapShare post!\", \"PhotoKey\": \"photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png\", \"UserName\": \"Student01\", \"Likes\": \"0\", \"CreatedAt\": \"2026-12-25T11:58:00.079111+00:00\"}]}"
+}
+
+
+{
+  "statusCode": 200,
+  "headers": {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type,Authorization",
+    "Access-Control-Allow-Methods": "OPTIONS,GET,POST"
+  },
+  "body": "{\"downloadUrl\": \"https://snapshare-photos-yourinitials-1234.s3.ap-south-1.amazonaws.com/photos/f73c0bf7-e3c1-48bd-8da4-a097a74fe253/photo1.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ASIASB5M4PIKNIS46UGF%2F20261225%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261225T120229Z&X-Amz-Expires=300&X-Amz-SignedHeaders=host&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEKz%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwEaCmFwLXNvdXRoLTEiRzBFAiEA%2F4iUqY2ptQkchE9%2FhswKVJM5folb7vKvwf0KKnO%2B8LACIHs5Tbd4goSCDvYeAjEincOBvfdARkyNAtlk%2BvJiKSkUKvIDCHUQAxoMMTQxNTU5NjI2MjYwIgz4gOy7eAd4DaeIME8qzwMfY7pF30PheGubFrp9fysbQLWV7gqVTMvbySMKqALmQJ2hVmBwlIFWWXcEqgul7nqwRpA8Q51SvznNhZ9xIa5EIDwWyo4%2BqHBsFvrRbdxE5k6lsxXgpQ5dPs0Db9tGUZbYTCeh%2BsBaRN42shdnYnOAmf%2FCKIzUcnoRK5kOc%2Fccb60pWFOfRsEy76KBWNP%2FsIa4TukVb7rjEIjPgCWee0zPFTdlBG5uBQutcgG0vqqj0ZtAPngGPjrOYIXm3FCVVeD%2FUFDW1fUz0yS2eBppDgONOLgbLKKHR6P7bqiHP6UzH8k1OiACZzvuH01WmcnalTk6XHMVT79yTeSmCATJ3p6uoebVk3StVPvB45MJ0a8Torsnjewxfh7rRRfs1Ro07xfMj2R5eGyiBONHlInBlKTsYlBS2D5lWJLcjWBSWX%2BeyUnNy11H3Ebu3zS7eMEW91p6WRV%2FUbuBpcsEOY%2FaI%2BOMcfJ5NPubpxoTUMoATfEhigyYNtjqOnCcVMrf1F9g%2BMdL4ULBrvPLECJuE%2FNhZikfzTYUi6sS76oKDlgNOBivY49FV42EjLEMtE3bTKBdz5BH9HfRBQcKBe3Zvw95VjWyCSt9Iv6UFlrPe%2BxqvGV4MJmxudkGOpEBKEzInn1C8fIQ%2BAGWwnnB3pDsVywjRqzeyZQDLZwpDs2ovUzkHEZb7wFO%2BchjWWL7Y8ZTmJHyGgePQAv1klgZlLr2vBhgjx2JYQUApbAX060KBGxw7m907zRvfeFFkEa%2BGVzK9Vt7ESzugAVp0gt1vPgoPoFseogdnnHtxiHSGvN346dSem5NC7ORbNbB%2FYCJcQ%3D%3D&X-Amz-Signature=c4c98f403f0dbc90d1b68f5788c6716c3c3b7b14d8e8d1fc37552e70cdd0765f\", \"expiresInSeconds\": 300}"
+}
+
+
+https://mdlcxqg20a.execute-api.ap-south-1.amazonaws.com/dev
+
+
+
+----
+Jaymit Bhoraniya is a 6× AWS Community Builder and Staff Lead Serverless Engineer at SLS.Guru, passionate about AWS Cloud, Serverless technologies, and GenAI.
+
+Through his AWS with Jaymit YouTube channel, he shares knowledge and contributes to the AWS community by helping developers and aspiring cloud professionals learn and grow.
+----
+
+https://aircanada.atlassian.net/jira/browse/ODH-22744

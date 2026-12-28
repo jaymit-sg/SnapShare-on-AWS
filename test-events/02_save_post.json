@@ -1,0 +1,7 @@
+{
+  "action": "save_post",
+  "postId": "REPLACE_WITH_POST_ID",
+  "photoKey": "REPLACE_WITH_PHOTO_KEY",
+  "userName": "Student01",
+  "caption": "My first SnapShare post!"
+}

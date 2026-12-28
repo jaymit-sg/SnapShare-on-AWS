@@ -1,0 +1,11 @@
+SnapShare demo flow
+
+1. Client asks Lambda for a pre-signed upload URL.
+2. Lambda returns postId, photoKey and uploadUrl.
+3. Client uploads image bytes directly to private S3 using HTTP PUT.
+4. Client asks Lambda to save post metadata.
+5. Lambda verifies the S3 object exists and writes metadata to DynamoDB.
+6. Feed request reads metadata from DynamoDB.
+7. Download request gets a short-lived pre-signed S3 GET URL.
+
+S3 stores the image bytes. DynamoDB stores the post record and S3 key.

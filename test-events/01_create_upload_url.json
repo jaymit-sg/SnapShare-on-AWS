@@ -1,0 +1,5 @@
+{
+  "action": "create_upload_url",
+  "fileName": "first-day.jpg",
+  "contentType": "image/jpeg"
+}

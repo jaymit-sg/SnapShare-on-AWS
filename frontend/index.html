@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SnapShare — Share your moments</title>
+  <style>
+    :root { --ink:#242424; --muted:#777; --line:#e9e9e9; --accent:#8b5cf6; --bg:#fafafa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 Arial, sans-serif; }
+    header { height:64px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; }
+    .bar { max-width:1080px; height:100%; margin:auto; padding:0 20px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size:25px; font-weight:800; letter-spacing:-1px; }
+    .brand span { color:var(--accent); }
+    .tag { color:var(--muted); font-size:13px; }
+    main { max-width:1080px; margin:28px auto; padding:0 20px; display:grid; grid-template-columns:minmax(0,650px) 290px; gap:28px; align-items:start; }
+    .composer,.post,.side { background:#fff; border:1px solid var(--line); border-radius:12px; }
+    .composer { padding:18px; margin-bottom:20px; }
+    h1 { margin:0 0 5px; font-size:20px; }
+    .sub { color:var(--muted); margin:0 0 16px; font-size:13px; }
+    .fields { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    input, textarea, button { font:inherit; }
+    input,textarea { width:100%; border:1px solid #ddd; border-radius:8px; padding:10px 11px; background:#fff; }
+    textarea { min-height:72px; resize:vertical; margin-top:10px; }
+    .actions { display:flex; gap:10px; align-items:center; margin-top:12px; flex-wrap:wrap; }
+    button { border:0; border-radius:8px; padding:10px 16px; background:var(--accent); color:white; font-weight:700; cursor:pointer; }
+    button:disabled { opacity:.55; cursor:wait; }
+    .secondary { background:#f1edff; color:#5b35b5; }
+    #status { color:var(--muted); font-size:13px; min-height:18px; }
+    .feed-head { display:flex; justify-content:space-between; align-items:center; margin:0 2px 12px; }
+    .feed-head h2 { margin:0; font-size:18px; }
+    .post { overflow:hidden; margin-bottom:18px; }
+    .post-top { padding:13px 15px; display:flex; align-items:center; gap:10px; }
+    .avatar { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:bold; background:linear-gradient(135deg,#f59e0b,#ec4899,#8b5cf6); }
+    .username { font-weight:700; }
+    .photo { width:100%; max-height:620px; object-fit:cover; display:block; background:#f3f3f3; }
+    .post-body { padding:13px 15px 16px; }
+    .caption { margin:0 0 8px; }
+    .meta { color:var(--muted); font-size:12px; }
+    .side { padding:18px; position:sticky; top:84px; }
+    .side h3 { margin:0 0 10px; font-size:15px; }
+    .side p,.side li { color:var(--muted); font-size:13px; }
+    .side ul { padding-left:18px; margin-bottom:0; }
+    .empty { text-align:center; color:var(--muted); background:#fff; border:1px dashed #ddd; padding:35px 18px; border-radius:12px; }
+    @media(max-width:800px) { main { grid-template-columns:1fr; } .side { position:static; } }
+    @media(max-width:520px) { .fields { grid-template-columns:1fr; } .tag { display:none; } main { margin-top:16px; padding:0 12px; } }
+  </style>
+</head>
+<body>
+<header><div class="bar"><div class="brand">snap<span>share</span></div><div class="tag">A tiny photo-sharing app powered by AWS</div></div></header>
+<main>
+  <section>
+    <section class="composer">
+      <h1>Share a moment</h1>
+      <p class="sub">Choose a photo, add a caption, and publish it to the SnapShare feed.</p>
+      <div class="fields">
+        <input id="userName" maxlength="60" value="Student" aria-label="Your name" placeholder="Your name" />
+        <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a photo" />
+      </div>
+      <textarea id="caption" maxlength="300" placeholder="Write a caption..."></textarea>
+      <div class="actions"><button id="publishBtn" type="button">Publish photo</button><button id="refreshBtn" class="secondary" type="button">Refresh feed</button></div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+    <div class="feed-head"><h2>Explore feed</h2><span class="meta" id="postCount"></span></div>
+    <div id="feed"><div class="empty">Connect your API Gateway endpoint in <b>index.html</b> to load the feed.</div></div>
+  </section>
+  <aside class="side">
+    <h3>How SnapShare works</h3>
+    <p>A simple Instagram-style experience demonstrating three AWS services:</p>
+    <ul><li><b>Amazon S3</b> stores the photo files.</li><li><b>AWS Lambda</b> handles upload and feed requests.</li><li><b>Amazon DynamoDB</b> stores captions and photo metadata.</li></ul>
+    <p><b>Workshop demo:</b> no login or privacy controls. Use only non-sensitive sample photos.</p>
+  </aside>
+</main>
+<script>
+  // Paste the Invoke URL of your API Gateway HTTP API here, without a trailing slash.
+  // Example: https://abc123.execute-api.ap-south-1.amazonaws.com
+  const API_BASE_URL = "https://mdlcxqg20a.execute-api.ap-south-1.amazonaws.com/dev";
+
+  const $ = (id) => document.getElementById(id);
+  const feed = $('feed');
+  const statusBox = $('status');
+
+  function apiReady() {
+    if (!API_BASE_URL || API_BASE_URL.includes('PASTE_API_GATEWAY')) {
+      throw new Error('Add your API Gateway Invoke URL to API_BASE_URL in index.html first.');
+    }
+  }
+  async function callApi(payload) {
+    apiReady();
+    const res = await fetch(`${API_BASE_URL}/api`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || data.error || `API request failed (${res.status})`);
+    return data;
+  }
+  function say(message) { statusBox.textContent = message; }
+  function safeText(value) { return String(value ?? ''); }
+  function makePost(post) {
+    const article = document.createElement('article'); article.className = 'post';
+    const top = document.createElement('div'); top.className = 'post-top';
+    const avatar = document.createElement('div'); avatar.className = 'avatar';
+    const name = safeText(post.UserName || 'Student'); avatar.textContent = name.trim().charAt(0).toUpperCase() || 'S';
+    const username = document.createElement('div'); username.className = 'username'; username.textContent = name;
+    top.append(avatar, username);
+    const img = document.createElement('img'); img.className = 'photo'; img.alt = safeText(post.Caption || 'SnapShare photo'); img.loading = 'lazy';
+    callApi({ action: 'get_download_url', photoKey: post.PhotoKey }).then(result => { img.src = result.downloadUrl; }).catch(() => { img.alt = 'Photo could not be loaded'; });
+    const body = document.createElement('div'); body.className = 'post-body';
+    const caption = document.createElement('p'); caption.className = 'caption'; caption.textContent = safeText(post.Caption);
+    const meta = document.createElement('div'); meta.className = 'meta';
+    const date = post.CreatedAt ? new Date(post.CreatedAt) : null; meta.textContent = date && !Number.isNaN(date.valueOf()) ? date.toLocaleString() : 'Just shared';
+    body.append(caption, meta); article.append(top, img, body); return article;
+  }
+  async function loadFeed() {
+    feed.replaceChildren();
+    try {
+      const result = await callApi({ action: 'list_posts' });
+      const posts = Array.isArray(result.items) ? result.items : [];
+      $('postCount').textContent = `${posts.length} post${posts.length === 1 ? '' : 's'}`;
+      if (!posts.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = 'No posts yet. Be the first to share a photo!'; feed.append(empty); return; }
+      posts.forEach(post => feed.append(makePost(post)));
+    } catch (err) {
+      const empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = err.message; feed.append(empty); $('postCount').textContent = '';
+    }
+  }
+  async function publish() {
+    const button = $('publishBtn'); const file = $('photoFile').files[0];
+    if (!file) { say('Please choose a JPEG, PNG or WEBP image.'); return; }
+    if (file.size > 5 * 1024 * 1024) { say('Choose an image smaller than 5 MB.'); return; }
+    if (!['image/jpeg','image/png','image/webp'].includes(file.type)) { say('Only JPEG, PNG and WEBP images are supported.'); return; }
+    button.disabled = true;
+    try {
+      say('Step 1/3: Requesting a secure S3 upload URL...');
+      const upload = await callApi({ action: 'create_upload_url', fileName: file.name, contentType: file.type });
+      say('Step 2/3: Uploading photo to Amazon S3...');
+      const put = await fetch(upload.uploadUrl, { method: 'PUT', headers: { 'Content-Type': file.type }, body: file });
+      if (!put.ok) throw new Error(`S3 upload failed (${put.status}). Check the S3 CORS settings.`);
+      say('Step 3/3: Saving post details in DynamoDB...');
+      await callApi({ action: 'save_post', postId: upload.postId, photoKey: upload.photoKey, userName: $('userName').value.trim() || 'Student', caption: $('caption').value.trim() });
+      $('photoFile').value = ''; $('caption').value = ''; say('Posted successfully! Your photo is now in the feed.'); await loadFeed();
+    } catch (err) { say(`Could not publish: ${err.message}`); }
+    finally { button.disabled = false; }
+  }
+  $('publishBtn').addEventListener('click', publish);
+  $('refreshBtn').addEventListener('click', loadFeed);
+  if (API_BASE_URL && !API_BASE_URL.includes('PASTE_API_GATEWAY')) loadFeed();
+</script>
+</body>
+</html>
